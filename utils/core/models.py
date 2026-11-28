@@ -1,11 +1,8 @@
 import pathlib
 import json
 from ..config import (
-    make_mcmeta_template,
-    versions,
     make_item_template,
     make_entry,
-    RESOURCE_PACKS_DIR,
 )
 
 
@@ -25,7 +22,13 @@ def get_textures(namespace: str, model_file: pathlib.Path):
     ]
 
 
-def add_new_model(namespace: str, resource_pack: pathlib.Path, model_file: pathlib.Path, item: str, overwrite: bool = False):
+def add_new_model(
+    namespace: str,
+    resource_pack: pathlib.Path,
+    model_file: pathlib.Path,
+    item: str,
+    overwrite: bool = False,
+):
     exist = False  # Flag to track if the model already exists
     mcmeta_path = pathlib.Path(resource_pack / "pack.mcmeta")
     with open(mcmeta_path, "r") as f:
@@ -42,7 +45,9 @@ def add_new_model(namespace: str, resource_pack: pathlib.Path, model_file: pathl
     target_model_path = models_dir / model_file.name
     if target_model_path.is_file():
         if not overwrite:
-            raise FileExistsError(f"Model file {target_model_path} already exists. Set overwrite=True to replace it.")
+            raise FileExistsError(
+                f"Model file {target_model_path} already exists. Set overwrite=True to replace it."
+            )
 
     textures = get_textures(namespace, model_file)
 
@@ -51,7 +56,9 @@ def add_new_model(namespace: str, resource_pack: pathlib.Path, model_file: pathl
         texture_path.parent.mkdir(parents=True, exist_ok=True)
         source_texture_path = model_file.parent / texture.split("/")[-1]
         if not source_texture_path.exists():
-            raise FileNotFoundError(f"Texture file {source_texture_path} does not exist for model {model_file}.")
+            raise FileNotFoundError(
+                f"Texture file {source_texture_path} does not exist for model {model_file}."
+            )
 
     for texture in textures:
         texture_path = pathlib.Path(resource_pack / "assets" / texture)

@@ -4,8 +4,6 @@ from shutil import make_archive
 from ..config import (
     make_mcmeta_template,
     versions,
-    make_item_template,
-    make_entry,
     RESOURCE_PACKS_DIR,
     EXPORTED_PACKS_DIR,
 )
@@ -35,7 +33,9 @@ def get_namespace(namespace: str, resource_pack: pathlib.Path):
 def create_resource_pack(name: str, version: str | None = None):
     pack_dir = RESOURCE_PACKS_DIR / name
     if pack_dir.exists():
-        raise FileExistsError(f"Resource pack '{name}' already exists. Please choose a different name.")
+        raise FileExistsError(
+            f"Resource pack '{name}' already exists. Please choose a different name."
+        )
     else:
 
         if not version:
@@ -44,7 +44,9 @@ def create_resource_pack(name: str, version: str | None = None):
             ]  # Default to the latest version if no input is provided
 
         if version not in versions:
-            raise ValueError(f"Version '{version}' is not supported. Supported versions: {list(versions.keys())}")
+            raise ValueError(
+                f"Version '{version}' is not supported. Supported versions: {list(versions.keys())}"
+            )
 
         pack_dir.mkdir()
         assets_dir = pack_dir / "assets"

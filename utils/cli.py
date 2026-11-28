@@ -15,6 +15,7 @@ def print_options(options):
     for key, value in options.items():
         print(f"{key}. {value[0]}")
 
+
 def create_pack_menu():
     name = input("Enter the name of the new resource pack: ")
     for ver in versions.keys():
@@ -23,10 +24,27 @@ def create_pack_menu():
     if not version:
         version = None  # Default to the latest version if no input is provided
 
-    try: 
+    try:
         return create_resource_pack(name, version)
     except (FileExistsError, ValueError) as e:
         print(e)
+
+
+def add_model_menu(resource_pack: Path, namespace: str):
+    model_file_path = input("Enter the path to the model file (JSON): ")
+    model_file = Path(model_file_path)
+    item_name = input("Enter the name of the item to associate with this model: ")
+    overwrite = (
+        input("Do you want to overwrite the model if it already exists? (yes/no): ")
+        .strip()
+        .lower()
+        == "yes"
+    )
+    try:
+        add_new_model(namespace, resource_pack, model_file, item_name, overwrite)
+    except (FileNotFoundError, FileExistsError) as e:
+        print(e)
+
 
 def list_resource_packs():
     packs = [path for path in RESOURCE_PACKS_DIR.iterdir() if path.is_dir()]
@@ -36,19 +54,25 @@ def list_resource_packs():
     for pack in packs:
         print(f"- {pack.name}")
 
+
 def list_namespaces(resource_pack: Path):
     assets_dir = resource_pack / "assets"
     namespaces = [d.name for d in assets_dir.iterdir() if d.is_dir()]
     if not namespaces:
-        print(f"No namespaces found in resource pack '{resource_pack.name}'. Please create a new namespace first.")
+        print(
+            f"No namespaces found in resource pack '{resource_pack.name}'. Please create a new namespace first."
+        )
         return None
     for namespace in namespaces:
         print(f"- {namespace}")
 
+
 def edit_resource_pack():
     list_resource_packs()
     while True:
-        name = input("Enter the name of the resource pack to edit (or type 'exit' to leave): ")
+        name = input(
+            "Enter the name of the resource pack to edit (or type 'exit' to leave): "
+        )
         if name.lower() == "exit":
             return name
         try:
@@ -56,15 +80,17 @@ def edit_resource_pack():
             break
         except FileNotFoundError:
             print(f"Resource pack '{name}' not found. Please try again.")
-            
+
     if selected_pack:
         # Placeholder for editing logic
         print(f"Editing resource pack: {selected_pack.name}")
         while True:
             list_namespaces(selected_pack)
             try:
-                namespace = input("Enter the name of the namespace to use or create (or type 'exit' to leave): ")
-                if namespace.lower() == 'exit':
+                namespace = input(
+                    "Enter the name of the namespace to use or create (or type 'exit' to leave): "
+                )
+                if namespace.lower() == "exit":
                     print("Exiting edit mode.")
                     return None
                 namespace = get_namespace(namespace, selected_pack)
@@ -72,13 +98,16 @@ def edit_resource_pack():
             except ValueError as e:
                 print(e)
 
-        add_new_model(namespace, selected_pack)
+        add_model_menu(selected_pack, namespace)
+
 
 def export_menu():
     list_resource_packs()
     while True:
-        name = input("Enter the name of the resource pack to export (or type 'exit' to leave): ")
-        if name.lower() == 'exit':
+        name = input(
+            "Enter the name of the resource pack to export (or type 'exit' to leave): "
+        )
+        if name.lower() == "exit":
             print("Exiting export mode.")
             return None
         try:
@@ -92,7 +121,9 @@ def export_menu():
     except ValueError as e:
         print(e)
         return None
-    print(f"Exported resource pack '{selected_pack.name}' as a zip file at: {exported_file}")
+    print(
+        f"Exported resource pack '{selected_pack.name}' as a zip file at: {exported_file}"
+    )
 
 
 def run_menu(options):
