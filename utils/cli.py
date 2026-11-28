@@ -10,7 +10,6 @@ from .core.packs import (
     export_pack,
 )
 
-
 def print_options(options):
     for key, value in options.items():
         print(f"{key}. {value[0]}")
@@ -42,9 +41,13 @@ def add_model_menu(resource_pack: Path, namespace: str):
     )
     try:
         add_new_model(namespace, resource_pack, model_file, item_name, overwrite)
-    except (FileNotFoundError, FileExistsError) as e:
+    except (FileNotFoundError, FileExistsError, ValueError) as e:
         print(e)
 
+edit_options = {
+    1: ("Add a new model", add_model_menu),
+    2: ("Exit", None),
+}
 
 def list_resource_packs():
     packs = [path for path in RESOURCE_PACKS_DIR.iterdir() if path.is_dir()]
@@ -73,7 +76,7 @@ def edit_resource_pack():
         name = input(
             "Enter the name of the resource pack to edit (or type 'exit' to leave): "
         )
-        if name.lower() == "exit":
+        if name.lower() == "exit" or not name.strip():
             return name
         try:
             selected_pack = get_resource_pack(name)
@@ -98,8 +101,22 @@ def edit_resource_pack():
             except ValueError as e:
                 print(e)
 
-        add_model_menu(selected_pack, namespace)
+        print_options(edit_options)
+        while True:
+            try:
+                choice: int = int(input("Enter your choice: "))
+            except ValueError:
+                print("Invalid input. Please enter a number.")
+                continue
 
+            if choice in edit_options.keys():
+                if edit_options[choice][1] is None:
+                    print("Exiting edit mode.")
+                    break
+                edit_options[choice][1](selected_pack, namespace)
+                print_options(edit_options)
+            else:
+                print("Invalid choice. Please select a valid option.")
 
 def export_menu():
     list_resource_packs()
