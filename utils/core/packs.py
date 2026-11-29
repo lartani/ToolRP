@@ -65,12 +65,17 @@ def create_resource_pack(name: str, version: str | None = None):
         return pack_dir
 
 
-def get_resource_pack(name: str):
+def get_pack(name: str):
     pack = RESOURCE_PACKS_DIR / name
     if not pack.exists():
         raise FileNotFoundError(f"Resource pack '{name}' does not exist.")
     return pack
 
+def get_all_packs():
+    packs = [path for path in RESOURCE_PACKS_DIR.iterdir() if path.is_dir()]
+    if not packs:
+        return None
+    return packs
 
 def export_pack(resource_pack: pathlib.Path):
     if not resource_pack.is_dir():

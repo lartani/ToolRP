@@ -5,7 +5,8 @@ from .core.models import add_new_model
 from .core.packs import (
     ensure_required_directories,
     create_resource_pack,
-    get_resource_pack,
+    get_pack,
+    get_all_packs,
     get_namespace,
     export_pack,
 )
@@ -49,15 +50,6 @@ edit_options = {
     2: ("Exit", None),
 }
 
-def list_resource_packs():
-    packs = [path for path in RESOURCE_PACKS_DIR.iterdir() if path.is_dir()]
-    if not packs:
-        print("No resource packs found. Please create a new resource pack first.")
-        return None
-    for pack in packs:
-        print(f"- {pack.name}")
-
-
 def list_namespaces(resource_pack: Path):
     assets_dir = resource_pack / "assets"
     namespaces = [d.name for d in assets_dir.iterdir() if d.is_dir()]
@@ -71,7 +63,13 @@ def list_namespaces(resource_pack: Path):
 
 
 def edit_resource_pack():
-    list_resource_packs()
+    packs = get_all_packs()
+    if packs:
+        for pack in packs:
+            print(f"- {pack.name}")
+    else:
+        print("No resource packs found. Please create a new resource pack first.")
+        return None  
     while True:
         name = input(
             "Enter the name of the resource pack to edit (or type 'exit' to leave): "
