@@ -77,7 +77,7 @@ def edit_resource_pack():
         if name.lower() == "exit" or not name.strip():
             return name
         try:
-            selected_pack = get_resource_pack(name)
+            selected_pack = get_pack(name)
             break
         except FileNotFoundError:
             print(f"Resource pack '{name}' not found. Please try again.")
@@ -117,7 +117,10 @@ def edit_resource_pack():
                 print("Invalid choice. Please select a valid option.")
 
 def export_menu():
-    list_resource_packs()
+    packs = get_all_packs()
+    if packs:
+        for pack in packs:
+            print(f"- {pack.name}")
     while True:
         name = input(
             "Enter the name of the resource pack to export (or type 'exit' to leave): "
@@ -126,7 +129,7 @@ def export_menu():
             print("Exiting export mode.")
             return None
         try:
-            selected_pack = get_resource_pack(name)
+            selected_pack = get_pack(name)
             break
         except FileNotFoundError as e:
             print(e)
