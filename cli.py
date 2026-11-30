@@ -1,8 +1,8 @@
 import os
 from pathlib import Path
-from .config import versions, RESOURCE_PACKS_DIR, EXPORTED_PACKS_DIR
-from .core.models import add_new_model
-from .core.packs import (
+from .core.config import versions, RESOURCE_PACKS_DIR, EXPORTED_PACKS_DIR
+from .services.models import add_new_model
+from .services.packs import (
     ensure_required_directories,
     create_resource_pack,
     get_pack,

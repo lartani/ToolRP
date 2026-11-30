@@ -1,6 +1,6 @@
 import pathlib
 import json
-from ..config import (
+from ..core.config import (
     make_item_template,
     make_entry,
 )

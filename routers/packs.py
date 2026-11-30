@@ -1,5 +1,5 @@
 from fastapi import APIRouter, HTTPException
-from utils.core.packs import get_all_packs
+from ToolRP.services.packs import get_all_packs
 
 router = APIRouter(
     prefix="/packs",
