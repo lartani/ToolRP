@@ -1,7 +1,7 @@
 import pathlib
 import json
 from shutil import make_archive
-from ..core.config import (
+from core.config import (
     make_mcmeta_template,
     versions,
     RESOURCE_PACKS_DIR,

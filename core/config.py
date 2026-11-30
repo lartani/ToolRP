@@ -1,4 +1,5 @@
 from pathlib import Path
+from enum import Enum
 
 versions = {
     "26.3": {"pack_format": 97, "syntax": "new"},
@@ -6,6 +7,12 @@ versions = {
     "26.1": {"pack_format": 84, "syntax": "new"},
     "1.21.11": {"pack_format": 75, "syntax": "nbt"},
 }
+
+Version = Enum(
+    "Version",
+    {f"VERSION_{i}": value for i, value in enumerate(versions)},
+    type=str,
+)
 
 PROJECT_DIR = Path(__file__).resolve().parents[1]
 RESOURCE_PACKS_DIR = PROJECT_DIR / "resource_packs"
