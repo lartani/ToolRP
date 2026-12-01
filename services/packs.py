@@ -1,6 +1,7 @@
 import pathlib
 import json
 from shutil import make_archive
+from secrets import token_hex
 from core.config import (
     make_mcmeta_template,
     versions,
@@ -77,10 +78,15 @@ def get_all_packs():
         return None
     return packs
 
-def export_pack(resource_pack: pathlib.Path):
+def export_pack(resource_pack: pathlib.Path, local: bool = True):
     if not resource_pack.is_dir():
         raise ValueError("Resource pack path must be a directory.")
     output_dir = EXPORTED_PACKS_DIR
     output_dir.mkdir(exist_ok=True, parents=True)
-    make_archive(str(output_dir / resource_pack.stem), "zip", root_dir=resource_pack)
-    return output_dir / f"{resource_pack.stem}.zip"
+    if local:
+        exported_pack_path = output_dir / f"{resource_pack.stem}"
+    else:
+        exported_pack_path = output_dir / f"{resource_pack.stem}_{token_hex(4)}"
+        
+    make_archive(str(exported_pack_path), "zip", root_dir=resource_pack)
+    return str(exported_pack_path) + ".zip"
